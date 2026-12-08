@@ -3,8 +3,8 @@ schema_version: 1
 
 context:
   number: 0
-  version: "13.5.0"
-  sha256: b17be37d437b4bf8f141e91262097ab45f0a5761caf46d930d7d5b7ad7a15c55
+  version: "13.5.1"
+  sha256: 57d1d20371f90493372f8b66bb2e37143eced59d70479241166e790f91a3e8b2
   bindings_major_version: ${{ (version | split("."))[0] | int }}
   bindings_minor_version: ${{ (version | split("."))[1] | int }}
   bindings_patch_version: ${{ (version | split("."))[2] | int }}
@@ -49,6 +49,7 @@ outputs:
         env:
           SUBDIR: ${{ subdir }}
           TARGET_NAME: ${{ target_name }}
+          CUDA_PYTHON_BUILD_MAJOR: "13"
         file: ${{ 'build_output.bat' if win else 'build_output.sh' if linux else '' }}
     requirements:
       host:
@@ -59,7 +60,7 @@ outputs:
       run:
         - python >=${{ python_min }}
         - ${{ pin_subpackage('cuda-bindings', upper_bound='x.x') }}
-        - cuda-core >=1.2.0,<1.3.0
+        - cuda-core >=1.3.0,<1.4.0
         - cuda-pathfinder >=1.1,<2
         - cuda-version >=13.0,<14.0a0
     tests:
